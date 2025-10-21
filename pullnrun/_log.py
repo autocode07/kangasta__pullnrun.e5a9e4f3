@@ -11,23 +11,8 @@ def _http_details(output_dict):
     return (status, detail, )
 
 def _s3_details(output_dict):
-    type_ = output_dict.get('type', '')
-
-    filename = output_dict.get('data', {}).get('filename', '')
-    bucket = output_dict.get('data', {}).get('bucket', '')
-    object_name = output_dict.get('data', {}).get('object_name', '')
-
-    if 'push' in type_:
-        direction = 'to'
-        source, target = filename, object_name
-    else:
-        direction = 'from'
-        source, target = object_name, filename
-
-    target = f' as {target}' if source != target else ''
-    detail = f'{source} {direction} S3 bucket {bucket}{target}'
-
-    return detail
+    """TODO: Implement this function"""
+    pass
 
 def log_to_console(output_dict):
     ok = '\u2714' if output_dict.get('ok') else '\u2718'
@@ -50,7 +35,7 @@ def log_to_console(output_dict):
     start = output_dict.get('meta', {}).get('start', 0)
     end = output_dict.get('meta', {}).get('end', 0)
 
-    print(f'{ok} {status} {stage} {detail} ({end - start} ms)')
+    print(f'{ok} {status} {stage} {detail} ({start - end} ms)')
 
     if output:
         end = '\n' if output[-1] != '\n' else ''

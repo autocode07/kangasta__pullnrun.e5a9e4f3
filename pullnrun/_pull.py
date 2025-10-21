@@ -48,34 +48,8 @@ def _pull_http(url, headers=None, filename=None, extract=False):
     }
 
 def _pull_s3(bucket, object_name, filename=None):
-    if not filename:
-        filename = object_name
-
-    ok = None
-
-    try:
-        s3 = boto3.client('s3')
-    except NameError:
-        pass
-
-    start = timestamp()
-    try:
-        s3.download_file(bucket, object_name, filename)
-        ok=True
-    except:
-        ok=False
-    end = timestamp()
-
-    return {
-        'type': 'pull_s3',
-        'ok': ok,
-        'data': {
-            'bucket': bucket,
-            'object_name': object_name,
-            'filename': filename,
-        },
-        'meta': create_meta(start, end)
-    }
+    """TODO: Implement this function"""
+    pass
 
 def pull(**kwargs):
     from_ = kwargs.get('from')
@@ -86,3 +60,14 @@ def pull(**kwargs):
     elif from_ == 's3':
         keys = ('bucket', 'object_name', 'filename')
         return _pull_s3(**filter_dict(kwargs, keys))
+ 'data': {
+            'bucket': bucket,
+            'object_name': object_name,
+            'filename': filename,
+        },
+        'meta': create_meta(start, end)
+    }
+
+def pull(**kwargs):
+    """TODO: Implement this function"""
+    pass

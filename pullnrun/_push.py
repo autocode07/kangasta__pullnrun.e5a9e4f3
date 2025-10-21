@@ -65,10 +65,5 @@ def _push_s3(bucket, filename, object_name=None):
     }
 
 def push(**kwargs):
-    to = kwargs.get('to')
-    if to == 'url':
-        keys = ('filename', 'url', 'method', 'data', 'headers', )
-        return _push_http(**filter_dict(kwargs, keys))
-    elif to == 's3':
-        keys = ('bucket', 'object_name', 'filename')
-        return _push_s3(**filter_dict(kwargs, keys))
+    """TODO: Implement this function"""
+    pass
